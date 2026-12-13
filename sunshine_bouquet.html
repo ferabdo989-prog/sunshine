@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أنتِ شمس ☀️</title>
+<style>
+:root{--gold:#e6a72e;--gold2:#ffd76b;--brown:#68452b;--cream:#fff8e9;--rose:#b87576}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 14px;color:#604c3d;
+font-family:system-ui,"Segoe UI",sans-serif;background:radial-gradient(circle at 50% 22%,#fff4c9 0,#fff8e9 35%,#f4e7d7 100%);overflow-x:hidden}
+main{width:min(100%,650px);text-align:center}
+.kicker{font-size:.78rem;letter-spacing:.18em;color:#ad8950}
+h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(2.1rem,8vw,3.5rem);color:#98652c;margin:10px 0}
+.intro{line-height:1.9;max-width:440px;margin:0 auto;color:#88725c}
+.scene{height:360px;position:relative;margin:12px auto 0;max-width:490px}
+.sun-glow{position:absolute;width:210px;height:210px;border-radius:50%;left:50%;top:48%;transform:translate(-50%,-50%);background:#ffe9a8;filter:blur(24px);opacity:.85}
+.sun{position:absolute;left:50%;top:47%;width:132px;height:132px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2ad,#ffc94f 65%,#e7a02d);box-shadow:0 0 0 13px #f9d87855,0 0 55px #e8ad3e88;animation:pulse 4s ease-in-out infinite}
+.ray{position:absolute;left:50%;top:47%;width:12px;height:34px;border-radius:99px;background:linear-gradient(#ffe18a,#e7a02d);transform-origin:50% 92%}
+@keyframes pulse{50%{box-shadow:0 0 0 20px #f9d87844,0 0 75px #e8ad3eaa}}
+.sun-face{position:absolute;inset:0;display:grid;place-items:center;font-size:36px;color:#9c682d}
+.sunflower{position:absolute;width:116px;height:116px;left:50%;top:47%;transform:translate(-50%,-50%);cursor:pointer;border:0;background:transparent;padding:0;z-index:2}
+.flower-core{position:absolute;inset:34px;border-radius:50%;background:radial-gradient(circle,#5d3822 0 42%,#82502a 44% 68%,#4f321f 70%);box-shadow:inset 0 0 0 3px #a66d36}
+.flower-petal{position:absolute;left:42px;top:0;width:32px;height:53px;border-radius:60% 60% 45% 45%;transform-origin:50% 58px;background:linear-gradient(90deg,#e99b20,#ffdf70 55%,#f0aa2d);box-shadow:0 2px 5px #98611d44}
+.flower-petal:nth-child(1){transform:rotate(0deg)}.flower-petal:nth-child(2){transform:rotate(30deg)}.flower-petal:nth-child(3){transform:rotate(60deg)}.flower-petal:nth-child(4){transform:rotate(90deg)}.flower-petal:nth-child(5){transform:rotate(120deg)}.flower-petal:nth-child(6){transform:rotate(150deg)}.flower-petal:nth-child(7){transform:rotate(180deg)}.flower-petal:nth-child(8){transform:rotate(210deg)}.flower-petal:nth-child(9){transform:rotate(240deg)}.flower-petal:nth-child(10){transform:rotate(270deg)}.flower-petal:nth-child(11){transform:rotate(300deg)}.flower-petal:nth-child(12){transform:rotate(330deg)}
+.stem{position:absolute;left:50%;top:59%;height:135px;width:7px;border-radius:9px;background:linear-gradient(90deg,#54784b,#8ca66b);transform:translateX(-50%) rotate(2deg);z-index:0}
+.leaf{position:absolute;top:69%;left:50%;width:54px;height:24px;background:linear-gradient(120deg,#78945d,#496b45);border-radius:100% 0 100% 0}
+.leaf.left{transform:translateX(-92%) rotate(8deg)}.leaf.right{transform:translateX(-5%) scaleX(-1) rotate(8deg);top:75%}
+.ground{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);width:250px;height:24px;border-radius:50%;background:#b5a27a33;filter:blur(7px)}
+.tap{color:#a0845b;font-size:.9rem;margin:0 0 15px}
+.panel{max-width:480px;margin:auto;padding:22px 20px;border:1px solid #ead9b8;border-radius:24px;background:#ffffffad;box-shadow:0 14px 40px #8c68301c}
+#message{min-height:72px;line-height:2;font-size:1.04rem}
+button.action{border:0;border-radius:99px;padding:12px 23px;background:#b77c32;color:white;font-size:.95rem;cursor:pointer;margin-top:8px}
+button.action:hover{background:#986326}
+.small{font-size:.78rem;color:#a18c73;margin-top:14px}
+.spark{position:fixed;pointer-events:none;color:#d99a2c;animation:rise 1.5s ease-out forwards}
+@keyframes rise{to{transform:translateY(-90px) scale(.4);opacity:0}}
+@media(max-width:430px){.scene{height:330px}.sunflower{transform:translate(-50%,-50%) scale(.88)}}
+</style>
+</head>
+<body>
+<main>
+ <div class="kicker">A LITTLE SUNSHINE FOR YOU</div>
+ <h1>أنتِ شمس ☀️</h1>
+ <p class="intro">بعض الأشخاص يشبهون ضوء الصباح؛ يكفي حضورهم حتى يصبح العالم أكثر إشراقاً.</p>
+ <section class="scene" aria-label="زهرة دوار الشمس التفاعلية">
+  <div class="sun-glow"></div>
+  <div class="sun"></div>
+  <div id="rays"></div>
+  <div class="ground"></div>
+  <div class="stem"></div><div class="leaf left"></div><div class="leaf right"></div>
+  <button class="sunflower" id="flower" aria-label="اضغط على زهرة الشمس">
+   <i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-petal"></i><i class="flower-core"></i>
+  </button>
+ </section>
+ <p class="tap">المس زهرة الشمس لتكتشف رسالتك 🌻</p>
+ <section class="panel">
+  <div id="message" aria-live="polite">هذه الشمس تخبّئ لك كلمات صغيرة… اضغط عليها لتبدأ.</div>
+  <button class="action" id="last">افتح الرسالة الأخيرة 💌</button>
+  <div class="small">صُنعت هذه الصفحة لتكون لحظة صغيرة من الضوء.</div>
+ </section>
+</main>
+<script>
+const rays=document.getElementById('rays');
+for(let i=0;i<16;i++){const r=document.createElement('i');r.className='ray';r.style.transform=`translate(-50%,-50%) rotate(${i*22.5}deg) translateY(-103px)`;r.style.top='47%';rays.appendChild(r)}
+const messages=[
+'أتمنى أن يرافق النور قلبك أينما ذهبت.',
+'وجودك يضيف إلى الأيام شيئاً من الدفء.',
+'حتى في الأيام الغائمة، أتمنى أن تجدي شمسك دائماً.',
+'لا تنسي كم فيك من جمال، وكم تتركين من أثر طيب.',
+'أتمنى لك فرحاً يشبه ضوء الصباح؛ هادئاً وصادقاً ومتجدداً.'
+];
+let count=0;const msg=document.getElementById('message');const flower=document.getElementById('flower');
+flower.addEventListener('click',()=>{msg.textContent=messages[count%messages.length];count++;flower.animate([{transform:'translate(-50%,-50%) scale(1)'},{transform:'translate(-50%,-50%) scale(1.13) rotate(8deg)'},{transform:'translate(-50%,-50%) scale(1)'}],{duration:550});const s=document.createElement('span');s.className='spark';s.textContent='✦';const b=flower.getBoundingClientRect();s.style.left=(b.left+b.width/2)+'px';s.style.top=(b.top+20)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),1500)});
+document.getElementById('last').addEventListener('click',()=>{msg.textContent='إلى شمسٍ لا تشبه أحداً: أتمنى أن تظل أيامك مضيئة، وأن تجدي في كل صباح سبباً جديداً للابتسام. هذه الباقة لكِ، بكل الودّ. 🤍'});
+</script>
+</body>
+</html>
